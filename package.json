@@ -2,12 +2,12 @@
   "name": "ws_task",
   "version": "1.0.0",
   "description": "Template for the WebSocket remote control task",
-  "main": "index.ts",
+  "main": "index.js",
   "type": "module",
   "scripts": {
     "start:dev": "tsx watch index.ts",
     "start": "npm run build && node dist/battleship.js",
-    "test": "jest",
+    "test": "jest --verbose",
     "build": "webpack --mode production",
     "lint": "eslint . --fix",
     "format": "prettier --write .",
@@ -18,10 +18,11 @@
   "license": "ISC",
   "dependencies": {
     "dotenv": "^17.2.3",
-    "ws": "^8.8.0"
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
+    "@types/ws": "^8.18.1",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "eslint": "^8.57.1",

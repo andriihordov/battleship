@@ -35,7 +35,7 @@ export class ConnectionManager {
     return this.idsToWs.get(playerId);
   }
   getAllSockets() {
-    return Array.from(this.wsToIds.keys());
+    return Array.from(this.wsToIds.entries());
   }
   clearStorages() {
     this.idsToWs.clear();

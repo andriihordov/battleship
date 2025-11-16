@@ -5,7 +5,7 @@ export default (env, argv) => {
   return {
     target: 'node',
     mode: isProd ? 'production' : 'development',
-    entry: './dist/index.js',
+    entry: './index.ts',
     output: {
       filename: 'battleship.js',
       path: path.resolve('dist'),

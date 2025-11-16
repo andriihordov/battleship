@@ -38,7 +38,7 @@ type ShipPosition = {
   x: number;
   y: number;
 };
-type Ship = {
+export type Ship = {
   position: ShipPosition;
   direction: boolean;
   length: number;
