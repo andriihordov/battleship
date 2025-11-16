@@ -1,16 +1,9 @@
 import { db } from './db';
 import { getId } from '../utils/uuid';
 import { Player, Profile, UpdatePlayer, PublicProfile } from '../types/user';
+import { Namespace } from '../types/game';
 
-const {
-  addPlayer,
-  getPlayer,
-  updatePlayer,
-  removePlayer,
-  getAllPlayers,
-  clearStorage,
-  checkPassword,
-} = db;
+const { addPlayer, getPlayer, updatePlayer, removePlayer, getAllPlayers, clearStorage } = db;
 
 describe('test for CRUD API of in-memory database', () => {
   let playerProfile: Profile;
@@ -18,7 +11,7 @@ describe('test for CRUD API of in-memory database', () => {
   let updatedPlayer: UpdatePlayer;
   let player: Player;
   let publicPlayer: PublicProfile;
-  const id = getId('Alice', 'battleship:players');
+  const id = getId('Alice', Namespace.players);
 
   beforeEach(() => {
     clearStorage();
@@ -37,9 +30,6 @@ describe('test for CRUD API of in-memory database', () => {
   });
   test('should not return Player profile for non-existed id', () => {
     expect(getPlayer('no-id')).toBeNull();
-  });
-  test('should return true if player password is correct', () => {
-    expect(checkPassword(id, playerProfile.password)).toBe(true);
   });
   test('should update Player profile', () => {
     addPlayer(player);

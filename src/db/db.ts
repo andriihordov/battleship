@@ -28,7 +28,6 @@ export const db = {
       ...value,
       id,
     })),
-  checkPassword: (id: string, value: string) => players[id].password === value,
   clearStorage: () => {
     storage.players = {};
   },
